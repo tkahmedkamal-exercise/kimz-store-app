@@ -1,24 +1,19 @@
-import { Pressable, StyleProp, View, ViewStyle } from "react-native";
+import { StyleProp, View, ViewStyle } from "react-native";
 import useStyles from "./use-styles";
 
-type RadioProps = {
-  isActive: boolean;
-  onChange: () => void;
+export type RadioProps = {
+  isSelected: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
-const Radio = ({ isActive, onChange, disabled, style }: RadioProps) => {
-  const { styles } = useStyles(isActive, disabled);
+const Radio = ({ isSelected, disabled, style }: RadioProps) => {
+  const { styles } = useStyles(isSelected, disabled);
 
   return (
-    <Pressable
-      onPress={onChange}
-      disabled={disabled}
-      style={[styles.container, style]}
-    >
-      {isActive && <View style={styles.indicator} />}
-    </Pressable>
+    <View style={[styles.indicator, style]}>
+      <View style={styles.innerIndicator} />
+    </View>
   );
 };
 
