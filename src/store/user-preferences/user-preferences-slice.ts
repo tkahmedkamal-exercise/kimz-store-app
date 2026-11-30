@@ -4,11 +4,13 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 type InitialStateType = {
   language: Language;
   theme: Theme;
+  enableNotifications: boolean;
 };
 
 const initialState: InitialStateType = {
   language: "en",
   theme: "light",
+  enableNotifications: false,
 };
 
 const userPreferences = createSlice({
@@ -21,8 +23,12 @@ const userPreferences = createSlice({
     setTheme: (state, { payload }: PayloadAction<Theme>) => {
       state.theme = payload;
     },
+    setEnableNotifications: (state, action: PayloadAction<boolean>) => {
+      state.enableNotifications = action.payload;
+    },
   },
 });
 
-export const { setLanguage, setTheme } = userPreferences.actions;
+export const { setLanguage, setTheme, setEnableNotifications } =
+  userPreferences.actions;
 export default userPreferences.reducer;

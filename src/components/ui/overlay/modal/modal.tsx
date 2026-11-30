@@ -8,8 +8,8 @@ type ModalProps = {
   title: string;
   description?: string;
   visible: boolean;
-  closeModal: () => void;
-  renderItem: () => ReactNode;
+  closeModal?: () => void;
+  children: ReactNode;
 };
 
 const Modal = ({
@@ -17,16 +17,18 @@ const Modal = ({
   description,
   visible,
   closeModal,
-  renderItem,
+  children,
 }: ModalProps) => {
   const { styles, colors } = useStyles();
   return (
     <RNModal visible={visible} animationType="fade" transparent={true}>
       <View style={styles.backDrop}>
         <View style={styles.content}>
-          <Pressable style={styles.contentCloseBTN} onPress={closeModal}>
-            <Icon name="x" size={20} color={colors.fg.primary} />
-          </Pressable>
+          {closeModal && (
+            <Pressable style={styles.contentCloseBTN} onPress={closeModal}>
+              <Icon name="x" size={20} color={colors.fg.primary} />
+            </Pressable>
+          )}
           <View style={styles.contentHeader}>
             <Typography
               variant="mediumBold"
@@ -46,7 +48,7 @@ const Modal = ({
               </Typography>
             )}
           </View>
-          <View style={styles.contentChildren}>{renderItem()}</View>
+          <View style={styles.contentChildren}>{children}</View>
         </View>
       </View>
     </RNModal>

@@ -1,11 +1,7 @@
-import { Text, View } from "react-native";
+import { AccountScreen } from "@/features/account/screens";
 
 const AccountPage = () => {
-  return (
-    <View>
-      <Text>Account Page</Text>
-    </View>
-  );
+  return <AccountScreen />;
 };
 
 export default AccountPage;

@@ -11,6 +11,7 @@ type TypographyProps = {
   color?: string;
   forceLanguage?: Language;
   textTransform?: "none" | "capitalize" | "uppercase" | "lowercase";
+  textAlign?: "left" | "right";
 } & Omit<TextProps, "children">;
 
 const Typography = ({
@@ -20,13 +21,18 @@ const Typography = ({
   color,
   textTransform,
   forceLanguage,
+  textAlign = "left",
   ...props
 }: TypographyProps) => {
   const typographyStyles = useFontStyles(forceLanguage);
 
   return (
     <Text
-      style={[typographyStyles[variant], { color, textTransform }, style]}
+      style={[
+        typographyStyles[variant],
+        { color, textTransform, textAlign },
+        style,
+      ]}
       {...props}
     >
       {children}
