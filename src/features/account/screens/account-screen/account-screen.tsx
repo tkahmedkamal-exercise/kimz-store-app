@@ -20,7 +20,6 @@ const AccountScreen = () => {
     themeBottomSheetRef,
     notificationBottomSheetRef,
     selectedLanguage,
-    selectedTheme,
     onSelectedLanguage,
     notificationOptions,
     onToggleNotification,
