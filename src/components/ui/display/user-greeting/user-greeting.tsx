@@ -1,0 +1,39 @@
+import { View } from "react-native";
+import Avatar from "../avatar/avatar";
+import Typography from "../typography";
+import { UserGreetingProps } from "./types";
+import useStyles from "./use-styles";
+
+const UserGreeting = ({
+  size = "sm",
+  imgSrc,
+  userName,
+  meta,
+  style,
+}: UserGreetingProps) => {
+  const { styles, TypographyMapping } = useStyles();
+
+  const avatarSize = size === "lg" ? "md" : "sm";
+
+  return (
+    <View style={[styles.container, style]}>
+      <Avatar imgSrc={imgSrc} size={avatarSize} />
+      <View>
+        <Typography
+          variant={TypographyMapping[size].userName.font}
+          color={TypographyMapping[size].userName.color}
+        >
+          {userName}
+        </Typography>
+        <Typography
+          variant={TypographyMapping[size].meta.font}
+          color={TypographyMapping[size].meta.color}
+        >
+          {meta}
+        </Typography>
+      </View>
+    </View>
+  );
+};
+
+export default UserGreeting;

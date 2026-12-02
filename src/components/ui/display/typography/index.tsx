@@ -1,26 +1,40 @@
 import { useFontStyles } from "@/hook";
-import { TypographyVariant } from "@/types";
-import { ReactNode } from "react";
+import { Language, TypographyVariant } from "@/types";
 import { StyleProp, Text, TextProps, TextStyle } from "react-native";
+
+type TextChildren = string | number | TextChildren[];
 
 type TypographyProps = {
   variant: TypographyVariant;
-  children: ReactNode;
+  children: TextChildren;
   style?: StyleProp<TextStyle>;
   color?: string;
-} & TextProps;
+  forceLanguage?: Language;
+  textTransform?: "none" | "capitalize" | "uppercase" | "lowercase";
+  textAlign?: "left" | "right";
+} & Omit<TextProps, "children">;
 
 const Typography = ({
   variant = "mediumRegular",
   children,
   style,
   color,
+  textTransform,
+  forceLanguage,
+  textAlign = "left",
   ...props
 }: TypographyProps) => {
-  const typographyStyles = useFontStyles();
+  const typographyStyles = useFontStyles(forceLanguage);
 
   return (
-    <Text style={[typographyStyles[variant], { color }, style]} {...props}>
+    <Text
+      style={[
+        typographyStyles[variant],
+        { color, textTransform, textAlign },
+        style,
+      ]}
+      {...props}
+    >
       {children}
     </Text>
   );
