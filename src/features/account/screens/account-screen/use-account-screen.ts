@@ -61,7 +61,7 @@ const useAccountScreen = () => {
           icon: "lock",
           title: t("account_changePassword"),
           trailing: "chevron",
-          onPress: () => {},
+          onPress: () => push("/account/change-password"),
         },
       ],
     },
