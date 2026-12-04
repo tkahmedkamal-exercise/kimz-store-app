@@ -2,6 +2,7 @@ import { SwitchGroupChange } from "@/components/ui/inputs/switch-group/types";
 import { BottomSheetRef } from "@/components/ui/overlay";
 import { useTranslation, useUserPreferences } from "@/hook";
 import { Language, Theme } from "@/types";
+import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import { PageNavigationList } from "./components/type";
 
@@ -19,6 +20,7 @@ const useAccountScreen = () => {
     enableNotifications,
     setEnableNotifications,
   } = useUserPreferences();
+  const { push } = useRouter();
 
   const languageOptions = [
     { label: t("common_english"), value: "en" },
@@ -52,7 +54,7 @@ const useAccountScreen = () => {
           icon: "user",
           title: t("account_editProfile"),
           trailing: "chevron",
-          onPress: () => {},
+          onPress: () => push("/account/edit-profile"),
         },
         {
           variant: "default",

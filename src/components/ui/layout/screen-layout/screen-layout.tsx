@@ -11,6 +11,7 @@ const ScreenLayout = ({
   children,
   renderTopBar,
   contentContainerStyle,
+  dismissKeyboardOnTap,
   scrollProps,
 }: ScreenLayoutProps) => {
   const { styles } = useStyles({
@@ -19,13 +20,17 @@ const ScreenLayout = ({
     paddingSides,
   });
 
+  const ContentArea = dismissKeyboardOnTap ? DismissKeyboard : View;
+
   if (scrollable) {
     return (
       <View style={styles.scrollViewWrapper}>
         {renderTopBar?.()}
-        <DismissKeyboard style={[styles.container, contentContainerStyle]}>
-          <VerticalScrollView {...scrollProps}>{children}</VerticalScrollView>
-        </DismissKeyboard>
+        <VerticalScrollView {...scrollProps}>
+          <ContentArea style={[styles.container, contentContainerStyle]}>
+            {children}
+          </ContentArea>
+        </VerticalScrollView>
       </View>
     );
   }
@@ -33,9 +38,9 @@ const ScreenLayout = ({
   return (
     <View style={styles.viewWrapper}>
       {renderTopBar?.()}
-      <DismissKeyboard style={[styles.container, contentContainerStyle]}>
+      <ContentArea style={[styles.container, contentContainerStyle]}>
         {children}
-      </DismissKeyboard>
+      </ContentArea>
     </View>
   );
 };

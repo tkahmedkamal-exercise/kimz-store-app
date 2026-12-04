@@ -9,6 +9,7 @@ export type ScreenLayoutBaseProps = {
   paddingSides?: ScreenPaddingSides;
   children: ReactNode;
   contentContainerStyle?: StyleProp<ViewStyle>;
+  dismissKeyboardOnTap?: boolean;
 };
 
 export type UseStylesParams = {

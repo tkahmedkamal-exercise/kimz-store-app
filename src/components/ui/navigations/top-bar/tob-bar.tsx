@@ -3,6 +3,7 @@ import { IconName } from "@/components/icons/types";
 import { Href, useRouter } from "expo-router";
 import { Pressable, StyleProp, View, ViewStyle } from "react-native";
 import { Typography } from "../../display";
+import { ICON_SIZE } from "./constant";
 import useStyles from "./use-styles";
 
 type TopBarBaseProps = {
@@ -42,16 +43,16 @@ const TopBar = ({
     <View style={styles.safeAreaView}>
       <View style={[styles.container, style]}>
         {goBack ? (
-          <Pressable onPress={handleGoBack}>
+          <Pressable onPress={handleGoBack} style={styles.slot}>
             <Icon
               name="chevron-left"
-              size={22}
+              size={ICON_SIZE}
               color={colors.fg.primary}
               reverse
             />
           </Pressable>
         ) : (
-          <View />
+          <View style={styles.slot} />
         )}
 
         <Typography
@@ -62,16 +63,16 @@ const TopBar = ({
           {title}
         </Typography>
         {actionBtn ? (
-          <Pressable onPress={actionBtn.onPress}>
+          <Pressable onPress={actionBtn.onPress} style={styles.slot}>
             <Icon
               name={actionBtn.iconName}
-              size={22}
+              size={ICON_SIZE}
               color={colors.fg.primary}
               reverse={actionBtn?.flipOnRTL}
             />
           </Pressable>
         ) : (
-          <View />
+          <View style={styles.slot} />
         )}
       </View>
     </View>

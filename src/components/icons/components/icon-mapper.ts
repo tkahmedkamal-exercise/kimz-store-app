@@ -34,6 +34,7 @@ import Mail from "./mail";
 import MailOpened from "./mail-opened";
 import MapPin from "./map-pin";
 import Palette from "./palette";
+import Phone from "./phone";
 import Search from "./search";
 import Shield from "./shield";
 import ShieldX from "./shield-x";
@@ -94,6 +95,7 @@ const iconMapper = {
   "wifi-off": WifiOff,
   world: World,
   x: X,
+  phone: Phone,
 } as const;
 
 export default iconMapper;

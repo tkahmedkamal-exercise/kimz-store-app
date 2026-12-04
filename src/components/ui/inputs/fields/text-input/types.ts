@@ -2,7 +2,7 @@ import { IconName } from "@/components/icons/types";
 import { FieldProps } from "../shared/types";
 
 type TextInputTypeBase = FieldProps & {
-  onChangeText: (text: string) => void;
+  onChangeText?: (text: string) => void;
 };
 
 type TextInputTypeProps =
