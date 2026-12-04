@@ -118,9 +118,9 @@ const useAccountScreen = () => {
         {
           variant: "default",
           icon: "help",
-          title: t("account_helpAndPolicies"),
+          title: t("account_helpAndSupport"),
           trailing: "chevron",
-          onPress: () => {},
+          onPress: () => push("/account/help"),
         },
         {
           variant: "default",
