@@ -127,7 +127,7 @@ const useAccountScreen = () => {
           icon: "file-text",
           title: t("account_legalAndPolicies"),
           trailing: "chevron",
-          onPress: () => {},
+          onPress: () => push("/account/legal-policies"),
         },
         {
           variant: "danger",

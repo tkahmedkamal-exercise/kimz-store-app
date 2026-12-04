@@ -6,6 +6,7 @@
     "@expo/ui": "~57.0.20",
     "@gorhom/bottom-sheet": "^5.2.14",
     "@gorhom/portal": "^1.0.14",
+    "@native-html/render": "^1.0.4",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@reduxjs/toolkit": "^2.12.0",
     "expo": "^57.0.25",
